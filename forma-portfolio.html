@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMA — Brand Identity System</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root{
+  --k:#0C0C0B;
+  --w:#F7F4EF;
+  --a:#C8F135;
+  --gd:#1B1B19;
+  --gs:#141412;
+  --gm:#6B6B68;
+  --gl:#B8B8B5;
+  --border:#1E1E1C;
+  --s:'Syne',sans-serif;
+  --e:'Epilogue',sans-serif;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--k);color:var(--w);font-family:var(--e);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ─── TYPE HELPERS ───────────────────────────────────────── */
+.disp{font-family:var(--s);font-weight:800;text-transform:uppercase;letter-spacing:-0.03em;line-height:.95}
+.head{font-family:var(--s);font-weight:700;text-transform:uppercase;letter-spacing:0.04em}
+.lbl {font-family:var(--s);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.22em;color:var(--gm)}
+
+/* ─── CUT-CORNER CLIPS ───────────────────────────────────── */
+.cc  {clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.ccl {clip-path:polygon(0 0,calc(100% - 52px) 0,100% 52px,100% 100%,0 100%)}
+.ccx {clip-path:polygon(0 0,calc(100% - 80px) 0,100% 80px,100% 100%,0 100%)}
+.ccxx{clip-path:polygon(0 0,calc(100% - 120px) 0,100% 120px,100% 100%,0 100%)}
+.ccs {clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.cc-tl{clip-path:polygon(52px 0,100% 0,100% 100%,0 100%,0 52px)}
+.cc-tl-sm{clip-path:polygon(28px 0,100% 0,100% 100%,0 100%,0 28px)}
+
+/* ─── NAV ────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 60px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(12,12,11,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border)
+}
+.nav-brand{font-family:var(--s);font-weight:800;font-size:18px;letter-spacing:-0.02em}
+.nav-brand span{color:var(--a)}
+.nav-links{display:flex;gap:40px}
+.nav-links a{font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--gm);transition:color .2s}
+.nav-links a:hover{color:var(--w)}
+.nav-cta{
+  font-family:var(--s);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  padding:10px 20px;background:var(--a);color:var(--k);cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
+  transition:opacity .2s
+}
+.nav-cta:hover{opacity:.85}
+
+/* ─── PROGRESS BAR ───────────────────────────────────────── */
+#progress{
+  position:fixed;top:64px;left:0;height:2px;width:0;
+  background:var(--a);z-index:99;transition:width .1s linear
+}
+
+/* ─── HERO ───────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-rows:1fr auto;
+  padding:140px 60px 60px;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border)
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:end
+}
+.hero-eyebrow{margin-bottom:28px}
+.hero-title{font-size:clamp(72px,9vw,140px);color:var(--w)}
+.hero-title em{color:var(--a);font-style:normal}
+.hero-right{padding-bottom:8px}
+.hero-tagline{font-size:clamp(15px,1.6vw,20px);font-weight:300;font-style:italic;color:var(--gl);max-width:460px;line-height:1.6;margin-bottom:40px}
+.hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.meta-item p{font-size:12px;color:var(--gl);margin-top:4px}
+.hero-scroll{
+  display:flex;align-items:center;gap:16px;padding-top:60px;
+  border-top:1px solid var(--border)
+}
+.scroll-line{width:40px;height:1px;background:var(--gm)}
+.scroll-txt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gm)}
+/* hero decoration cuts */
+.hero-deco{
+  position:absolute;top:80px;right:-20px;
+  width:320px;height:320px;
+  border:1px solid var(--a);opacity:.18;
+  clip-path:polygon(0 0,calc(100% - 96px) 0,100% 96px,100% 100%,0 100%)
+}
+.hero-deco-2{
+  position:absolute;top:60px;right:0px;
+  width:240px;height:240px;
+  border:1px solid var(--a);opacity:.08;
+  clip-path:polygon(0 0,calc(100% - 80px) 0,100% 80px,100% 100%,0 100%)
+}
+.hero-num{
+  position:absolute;bottom:80px;right:60px;
+  font-size:clamp(140px,22vw,320px);font-family:var(--s);font-weight:800;
+  color:var(--w);opacity:.025;letter-spacing:-0.05em;line-height:1;
+  user-select:none;pointer-events:none
+}
+
+/* ─── SECTION BASE ───────────────────────────────────────── */
+.slide{
+  width:100%;border-bottom:1px solid var(--border);
+  overflow:hidden
+}
+.slide-inner{padding:100px 60px}
+.slide-header{
+  display:grid;grid-template-columns:80px 1fr;
+  gap:40px;align-items:start;margin-bottom:72px
+}
+.slide-num{font-family:var(--s);font-size:11px;letter-spacing:.2em;color:var(--gm);padding-top:6px}
+.slide-title-wrap{}
+.slide-title{font-size:clamp(40px,5vw,72px)}
+.slide-subtitle{font-size:14px;color:var(--gl);max-width:480px;line-height:1.7;margin-top:16px}
+
+/* ─── SLIDE 01: BRIEF ────────────────────────────────────── */
+#brief{background:var(--k)}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+.brief-card{background:var(--gd);padding:48px 40px}
+.brief-card-num{font-family:var(--s);font-size:64px;font-weight:800;color:var(--border);line-height:1;margin-bottom:20px}
+.brief-card-title{font-size:18px;margin-bottom:12px}
+.brief-card-body{font-size:13px;color:var(--gl);line-height:1.75}
+.brief-card.accent{background:#111010;border-top:2px solid var(--a)}
+.brief-card.accent .brief-card-num{color:#1E1E1C}
+
+/* ─── SLIDE 02: THE MARK ─────────────────────────────────── */
+#mark{background:var(--gs)}
+.mark-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3px;align-items:stretch}
+.mark-showcase{background:var(--k);display:flex;align-items:center;justify-content:center;min-height:520px;position:relative}
+.mark-breakdown{display:flex;flex-direction:column;gap:3px}
+.breakdown-item{background:var(--gd);padding:32px 36px;flex:1}
+.breakdown-step{font-family:var(--s);font-size:10px;font-weight:700;letter-spacing:.25em;color:var(--a);margin-bottom:12px}
+.breakdown-title{font-size:15px;margin-bottom:8px}
+.breakdown-desc{font-size:12px;color:var(--gl);line-height:1.7}
+
+/* ─── SLIDE 03: COLOR SYSTEM ─────────────────────────────── */
+#colors{background:var(--k)}
+.color-row{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:3px}
+.swatch{padding:32px 28px 28px;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px}
+.swatch .s-hex{font-family:var(--s);font-size:10px;letter-spacing:.12em;margin-bottom:8px}
+.swatch .s-name{font-family:var(--s);font-size:20px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.swatch .s-role{font-size:11px;margin-top:8px;line-height:1.5}
+.color-rule{background:var(--gd);padding:36px 48px;display:flex;gap:80px;align-items:center}
+.rule-item p{font-size:12px;color:var(--gm);margin-top:8px}
+
+/* ─── SLIDE 04: TYPOGRAPHY ───────────────────────────────── */
+#typography{background:var(--gs)}
+.type-pair{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.type-card{background:var(--gd);padding:56px 52px}
+.type-specimen-xl{font-size:clamp(56px,8vw,110px);line-height:.92;margin:20px 0 12px;letter-spacing:-.04em}
+.type-specimen-md{font-size:clamp(24px,3vw,40px);font-weight:300;line-height:1.4;margin:20px 0 12px;color:var(--gl)}
+.type-body{font-size:13px;color:var(--gm);line-height:1.8;max-width:500px}
+.type-meta-row{display:flex;flex-wrap:wrap;gap:32px;margin-top:32px;padding-top:28px;border-top:1px solid var(--border)}
+.type-meta-item{font-size:11px;color:var(--gm)}
+.type-meta-item strong{display:block;color:var(--gl);font-weight:400;font-family:var(--s);letter-spacing:.08em;font-size:10px;text-transform:uppercase;margin-bottom:4px}
+.type-scale{background:var(--k);padding:56px 52px}
+.scale-row{display:flex;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--border)}
+.scale-size{font-family:var(--s);font-size:10px;letter-spacing:.2em;color:var(--gm);width:72px;flex-shrink:0}
+.scale-sample-disp{font-family:var(--s);font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.scale-sample-body{font-family:var(--e);font-weight:300}
+
+/* ─── SLIDE 05: LOGO GRID ────────────────────────────────── */
+#logogrid{background:var(--k)}
+.logo-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:3px}
+.logo-cell{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden
+}
+.logo-cell-label{
+  position:absolute;bottom:16px;left:16px;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gm)
+}
+
+/* ─── SLIDE 06: APPLICATIONS ─────────────────────────────── */
+#applications{background:var(--gs)}
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.app-cell{background:var(--k);padding:60px;display:flex;flex-direction:column;gap:40px;align-items:center;justify-content:center;min-height:480px}
+.app-label{position:sticky;top:0}
+
+/* ─── BIZ CARD COMPONENT ─────────────────────────────────── */
+.biz-card{width:360px;height:212px;position:relative;padding:34px 38px;display:flex;flex-direction:column;justify-content:space-between}
+.bc-dark{background:var(--k);border:1px solid #252522;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
+.bc-light{background:var(--w);color:var(--k);clip-path:polygon(40px 0,100% 0,100% 100%,0 100%,0 40px)}
+.bc-name{font-family:var(--s);font-weight:800;font-size:28px;letter-spacing:-.02em}
+.bc-name-dark{color:var(--w)}
+.bc-name-light{color:var(--k)}
+.bc-sub{font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.bc-sub-dark{color:var(--gm)}
+.bc-sub-light{color:#999}
+.bc-contact{font-size:11px;line-height:1.9}
+.bc-contact-dark{color:var(--gl)}
+.bc-contact-light{color:#777}
+.bc-bar{position:absolute;bottom:0;left:0;right:0;height:3px}
+.bc-bar-lime{background:var(--a)}
+.bc-bar-dark{background:var(--k)}
+
+/* ─── SLIDE 07: STATIONERY ───────────────────────────────── */
+#stationery{background:var(--k)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+
+/* ─── ENVELOPE ───────────────────────────────────────────── */
+.envelope{
+  background:var(--w);color:var(--k);
+  width:100%;max-width:480px;padding:36px 40px;
+  clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,0 100%)
+}
+.env-brand{font-family:var(--s);font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--k)}
+.env-from{font-size:11px;color:#888;line-height:1.8;margin-top:28px}
+.env-to{font-size:11px;color:#555;line-height:1.8;text-align:right;margin-top:auto}
+.env-stamp{
+  width:52px;height:64px;background:var(--k);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
+  display:flex;align-items:center;justify-content:center
+}
+
+/* ─── LETTERHEAD ─────────────────────────────────────────── */
+.lh{
+  background:var(--w);color:var(--k);
+  padding:48px 52px;
+  clip-path:polygon(0 0,calc(100% - 52px) 0,100% 52px,100% 100%,0 100%)
+}
+.lh-head{display:flex;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid #e5e5e3;margin-bottom:28px}
+.lh-brand{font-family:var(--s);font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--k)}
+.lh-sub-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;margin-top:6px}
+.lh-contact{font-size:11px;color:#aaa;line-height:1.9;text-align:right}
+.lh-bar{width:32px;height:2px;background:var(--k);margin:12px 0}
+.lh-body{font-size:13px;color:#888;line-height:1.85}
+
+/* ─── SLIDE 08: ENVIRONMENTAL ────────────────────────────── */
+#environmental{background:var(--gs)}
+.env-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:3px}
+.env-cell{display:flex;align-items:stretch;min-height:560px}
+
+/* ─── SLIDE 09: DIGITAL ──────────────────────────────────── */
+#digital{background:var(--k)}
+.digital-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+
+/* ─── SLIDE 10: PATTERNS ─────────────────────────────────── */
+#patterns{background:var(--gs)}
+.pattern-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+.pattern-cell{background:var(--gd);display:flex;align-items:center;justify-content:center;min-height:280px;position:relative;overflow:hidden}
+
+/* ─── SLIDE 11: CLOSING ──────────────────────────────────── */
+#closing{
+  min-height:100vh;background:var(--k);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:80px 60px
+}
+.closing-bigtext{
+  font-size:clamp(80px,14vw,200px);
+  font-family:var(--s);font-weight:800;text-transform:uppercase;
+  letter-spacing:-.04em;line-height:.9;text-align:center;
+  color:var(--w)
+}
+.closing-deco-a{
+  position:absolute;top:-60px;right:-60px;
+  width:400px;height:400px;
+  border:1px solid var(--a);opacity:.2;
+  clip-path:polygon(0 0,calc(100% - 120px) 0,100% 120px,100% 100%,0 100%)
+}
+.closing-deco-b{
+  position:absolute;bottom:-60px;left:-60px;
+  width:320px;height:320px;
+  border:1px solid var(--a);opacity:.1;
+  clip-path:polygon(0 0,100% 0,100% 100%,120px 100%,0 calc(100% - 120px))
+}
+.closing-bar{width:80px;height:3px;background:var(--a);margin:40px auto}
+.closing-sub{font-size:16px;font-weight:300;font-style:italic;color:var(--gl);text-align:center;max-width:500px}
+
+/* ─── STICKY SIDE LABEL ──────────────────────────────────── */
+.side-label{
+  position:absolute;right:-80px;top:50%;transform:rotate(90deg) translateX(-50%);
+  font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--border);
+  white-space:nowrap;pointer-events:none
+}
+
+/* ─── DIVIDERS ───────────────────────────────────────────── */
+.h-rule{width:100%;height:1px;background:var(--border)}
+.lime-accent{display:inline-block;width:32px;height:2px;background:var(--a);vertical-align:middle;margin-right:16px}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer{
+  padding:52px 60px;border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center
+}
+.footer-brand{font-family:var(--s);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.footer-copy{font-size:11px;color:var(--gm);text-align:center}
+.footer-back{font-size:11px;color:var(--gm);text-align:right;cursor:pointer;transition:color .2s}
+.footer-back:hover{color:var(--w)}
+
+/* ─── SCROLL REVEAL ──────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ PROGRESS ══════════════════ -->
+<div id="progress"></div>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav>
+  <div class="nav-brand">FORM<span>A</span></div>
+  <div class="nav-links">
+    <a href="#brief">Brief</a>
+    <a href="#mark">Marca</a>
+    <a href="#colors">Cores</a>
+    <a href="#typography">Tipo</a>
+    <a href="#applications">Aplicações</a>
+  </div>
+  <div class="nav-cta">Contato</div>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-deco-2"></div>
+  <div class="hero-num">F</div>
+
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow lbl">Brand Identity System · 2025</div>
+      <h1 class="hero-title disp reveal">
+        FOR<em>M</em>A
+      </h1>
+    </div>
+    <div class="hero-right reveal reveal-delay-2">
+      <p class="hero-tagline">"O corte certo transforma qualquer ideia em marca."</p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="lbl">Serviços</span>
+          <p>Design Gráfico<br>Edição de Vídeo</p>
+        </div>
+        <div class="meta-item">
+          <span class="lbl">Mercado</span>
+          <p>Grandes Empresas<br>Corporativo B2B</p>
+        </div>
+        <div class="meta-item">
+          <span class="lbl">Assinatura</span>
+          <p>O Canto Cortado</p>
+        </div>
+        <div class="meta-item">
+          <span class="lbl">Ano</span>
+          <p>2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll reveal reveal-delay-3">
+    <div class="scroll-line"></div>
+    <span class="scroll-txt">Role para explorar</span>
+  </div>
+</section>
+
+<!-- ══════════════════ 01 BRIEF ══════════════════ -->
+<section class="slide" id="brief">
+  <div class="slide-inner">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">01</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">O Desafio</h2>
+        <p class="slide-subtitle">Criar uma identidade que comunica excelência técnica e criatividade — sem ser óbvia para nenhum dos dois lados.</p>
+      </div>
+    </div>
+
+    <div class="brief-grid reveal">
+      <div class="brief-card cc">
+        <div class="brief-card-num">01</div>
+        <h3 class="brief-card-title head">O Problema</h3>
+        <p class="brief-card-body">Agências de design e produtoras de vídeo tendem a marcas genéricas: ou excessivamente "criativas" (caos visual que afasta executivos), ou excessivamente "corporativas" (apagadas demais para se diferenciar). Nenhuma das duas funciona para quem atende grandes empresas.</p>
+      </div>
+      <div class="brief-card cc accent">
+        <div class="brief-card-num">02</div>
+        <h3 class="brief-card-title head">A Diretriz</h3>
+        <p class="brief-card-body">Construir uma marca que grandes empresas levem a sério desde o primeiro contato — antes da proposta, antes da reunião, antes do portfólio. A identidade precisa fazer o trabalho de venda antes de qualquer palavra.</p>
+      </div>
+      <div class="brief-card cc">
+        <div class="brief-card-num">03</div>
+        <h3 class="brief-card-title head">A Solução</h3>
+        <p class="brief-card-body">Uma assinatura visual estrutural — não decorativa — que aparece como a geometria de cada peça. O Canto Cortado. Austero, preciso, inédito no segmento. Uma marca que vende competência sem precisar dizer que é competente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 02 THE MARK ══════════════════ -->
+<section class="slide" id="mark">
+  <div class="slide-inner">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">02</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">A Marca</h2>
+        <p class="slide-subtitle">O Canto Cortado não é aplicado sobre as peças. Ele é a estrutura das peças.</p>
+      </div>
+    </div>
+
+    <div class="mark-grid reveal">
+      <!-- Mark Showcase -->
+      <div class="mark-showcase ccx">
+        <svg viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" width="480" height="380" style="max-width:90%">
+          <!-- Construction grid lines -->
+          <line x1="40" y1="40" x2="40" y2="440" stroke="#1E1E1C" stroke-width=".5"/>
+          <line x1="520" y1="40" x2="520" y2="440" stroke="#1E1E1C" stroke-width=".5"/>
+          <line x1="40" y1="40" x2="520" y2="40" stroke="#1E1E1C" stroke-width=".5"/>
+          <line x1="40" y1="440" x2="520" y2="440" stroke="#1E1E1C" stroke-width=".5"/>
+          <!-- Main logotype -->
+          <text x="50" y="310" font-family="Syne,sans-serif" font-size="180" font-weight="800" fill="#F7F4EF" letter-spacing="-8">FORMA</text>
+          <!-- Cut corner geometry overlaid -->
+          <polygon points="50,60 454,60 530,136 530,360 50,360" fill="none" stroke="#C8F135" stroke-width="1.5"/>
+          <line x1="454" y1="60" x2="530" y2="136" stroke="#C8F135" stroke-width="1.5" stroke-dasharray="5,4" opacity=".7"/>
+          <!-- Angle annotation -->
+          <path d="M454,60 L454,100 L494,100" fill="none" stroke="#C8F135" stroke-width=".75" opacity=".6"/>
+          <text x="466" y="118" font-family="Syne,sans-serif" font-size="9" fill="#C8F135" letter-spacing="1.5" opacity=".8">45°</text>
+          <!-- Baseline -->
+          <line x1="50" y1="320" x2="530" y2="320" stroke="#2A2A28" stroke-width=".5"/>
+          <!-- Capline -->
+          <line x1="50" y1="126" x2="530" y2="126" stroke="#2A2A28" stroke-width=".5"/>
+          <!-- Lima bar -->
+          <rect x="50" y="355" width="480" height="5" fill="#C8F135"/>
+          <!-- Small wordmark version -->
+          <rect x="50" y="400" width="120" height="30" fill="#1B1B19" clip-path="none"/>
+          <polygon points="50,400 162,400 170,408 170,430 50,430" fill="#1B1B19"/>
+          <text x="58" y="421" font-family="Syne,sans-serif" font-size="12" font-weight="800" fill="#F7F4EF" letter-spacing="1">FORMA</text>
+          <!-- Lima badge -->
+          <polygon points="186,400 306,400 314,408 314,430 186,430" fill="#C8F135"/>
+          <text x="196" y="421" font-family="Syne,sans-serif" font-size="10" font-weight="700" fill="#0C0C0B" letter-spacing="1.5">DESIGN · VÍDEO</text>
+        </svg>
+      </div>
+
+      <!-- Breakdown items -->
+      <div class="mark-breakdown">
+        <div class="breakdown-item">
+          <div class="breakdown-step">Passo 01</div>
+          <h4 class="breakdown-title head">A Geometria</h4>
+          <p class="breakdown-desc">Parte-se de um retângulo padrão. O canto superior direito é cortado a 45° com profundidade proporcional à altura total da peça (entre 1/6 e 1/4). A diagonal resultante é sempre um vetor limpo, nunca arredondado.</p>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-step">Passo 02</div>
+          <h4 class="breakdown-title head">A Tipografia</h4>
+          <p class="breakdown-desc">Syne 800 para identidade e display. Tracking negativo de −30 a −50 em títulos grandes. Epilogue 300 para todo texto de suporte — o contraste de massa entre as duas fontes cria hierarquia sem cor.</p>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-step">Passo 03</div>
+          <h4 class="breakdown-title head">O Acento</h4>
+          <p class="breakdown-desc">Lima (#C8F135) como único acento. Máximo 12% da área visual de qualquer peça. Aparece na barra inferior, na diagonal do corte e em calls-to-action. Jamais como cor de fundo.</p>
+        </div>
+        <div class="breakdown-item" style="background:#0C0C0B">
+          <div class="breakdown-step" style="color:var(--gm)">Regra crítica</div>
+          <h4 class="breakdown-title head">O Corte Não Decora</h4>
+          <p class="breakdown-desc">O Canto Cortado nunca é um ornamento sobreposto. Ele define a forma do container. Remover o corte significa destruir o objeto — não apenas tirá-lo de um elemento decorativo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 03 COLORS ══════════════════ -->
+<section class="slide" id="colors">
+  <div class="slide-inner">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">03</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">Sistema<br>de Cores</h2>
+        <p class="slide-subtitle">Paleta austera, acento único. O Lima é a pontuação — não a frase inteira.</p>
+      </div>
+    </div>
+
+    <div class="color-row reveal">
+      <div class="swatch cc" style="background:#0C0C0B;border:1px solid #1e1e1c">
+        <div class="s-hex lbl" style="color:#333">#0C0C0B</div>
+        <div class="s-name disp" style="color:#F7F4EF;font-size:18px">FUNDO</div>
+        <div class="s-role" style="color:#3A3A38;font-size:11px">Cor primária<br>Base de tudo</div>
+      </div>
+      <div class="swatch cc" style="background:#F7F4EF">
+        <div class="s-hex lbl" style="color:#aaa">#F7F4EF</div>
+        <div class="s-name disp" style="color:#0C0C0B;font-size:18px">PAPEL</div>
+        <div class="s-role" style="color:#888;font-size:11px">Contraste total<br>Texto em fundos escuros</div>
+      </div>
+      <div class="swatch cc" style="background:#C8F135">
+        <div class="s-hex lbl" style="color:#6b7a00">#C8F135</div>
+        <div class="s-name disp" style="color:#0C0C0B;font-size:18px">CORTE</div>
+        <div class="s-role" style="color:#6b7a00;font-size:11px">Acento único<br>Use com parcimônia</div>
+      </div>
+      <div class="swatch cc" style="background:#1B1B19">
+        <div class="s-hex lbl" style="color:#333">#1B1B19</div>
+        <div class="s-name disp" style="color:#F7F4EF;font-size:18px">SOMBRA</div>
+        <div class="s-role" style="color:#444;font-size:11px">Cards e superfícies<br>Fundos secundários</div>
+      </div>
+      <div class="swatch cc" style="background:#6B6B68">
+        <div class="s-hex lbl" style="color:#333">#6B6B68</div>
+        <div class="s-name disp" style="color:#F7F4EF;font-size:18px">MASSA</div>
+        <div class="s-role" style="color:#ccc;font-size:11px">Cinza médio<br>Textos secundários</div>
+      </div>
+    </div>
+
+    <div class="color-rule reveal reveal-delay-1">
+      <div>
+        <span class="lbl">Proporção correta do Lima</span>
+        <div style="display:flex;gap:3px;margin-top:14px">
+          <div style="width:72px;height:10px;background:#C8F135"></div>
+          <div style="flex:1;height:10px;background:#252522"></div>
+        </div>
+        <p style="font-size:12px;color:var(--gm);margin-top:10px">≤ 12% da área visual total. Mais que isso dilui o impacto.</p>
+      </div>
+      <div>
+        <span class="lbl" style="color:#c0392b">Nunca faça isso</span>
+        <div style="display:flex;gap:3px;margin-top:14px">
+          <div style="width:240px;height:10px;background:#C8F135"></div>
+          <div style="flex:1;height:10px;background:#252522"></div>
+        </div>
+        <p style="font-size:12px;color:#c0392b;margin-top:10px">Lima como fundo perde função de corte. Vira decoração.</p>
+      </div>
+      <div>
+        <span class="lbl">Combinações permitidas</span>
+        <div style="display:flex;gap:8px;margin-top:14px;align-items:center">
+          <div style="width:32px;height:32px;background:#0C0C0B;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)"></div>
+          <div style="width:32px;height:32px;background:#F7F4EF;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)"></div>
+          <div style="width:32px;height:32px;background:#C8F135;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)"></div>
+        </div>
+        <p style="font-size:12px;color:var(--gm);margin-top:10px">Três cores máximas em qualquer composição.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 04 TYPOGRAPHY ══════════════════ -->
+<section class="slide" id="typography">
+  <div class="slide-inner">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">04</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">Tipografia</h2>
+        <p class="slide-subtitle">Duas fontes. Zero exceções. Uma para ser vista antes de ser lida.</p>
+      </div>
+    </div>
+
+    <div class="type-pair reveal">
+      <!-- SYNE -->
+      <div class="type-card ccl">
+        <span class="lbl">Display — Syne ExtraBold 800</span>
+        <div class="type-specimen-xl disp">FORMA<br>DESIGN</div>
+        <div style="font-size:14px;font-family:var(--s);font-weight:400;text-transform:uppercase;letter-spacing:.04em;color:var(--gm);margin:8px 0 20px">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div>
+        <div class="type-meta-row">
+          <div class="type-meta-item"><strong>Família</strong>Syne</div>
+          <div class="type-meta-item"><strong>Peso de Display</strong>800 ExtraBold</div>
+          <div class="type-meta-item"><strong>Tracking</strong>−30 a −50em</div>
+          <div class="type-meta-item"><strong>Casing</strong>Sempre maiúsculo</div>
+          <div class="type-meta-item"><strong>Uso</strong>Títulos, logotipo, sinalização</div>
+        </div>
+      </div>
+
+      <!-- EPILOGUE -->
+      <div class="type-card cc" style="background:#0C0C0B">
+        <span class="lbl">Texto — Epilogue Light 300</span>
+        <div class="type-specimen-md">"Trabalhamos com empresas que sabem o que querem — e com aquelas que ainda vão descobrir."</div>
+        <p class="type-body">Para textos corridos, apresentações e toda comunicação de suporte onde a clareza é prioridade. Combine com Syne em títulos para hierarquia visual imediata sem recorrer a cor.</p>
+        <div class="type-meta-row">
+          <div class="type-meta-item"><strong>Família</strong>Epilogue</div>
+          <div class="type-meta-item"><strong>Pesos</strong>300, 400, 500</div>
+          <div class="type-meta-item"><strong>Itálico</strong>300i para citações</div>
+          <div class="type-meta-item"><strong>Uso</strong>Body, legendas, UI</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Type scale -->
+    <div class="type-scale ccl reveal reveal-delay-1" style="margin-top:3px">
+      <span class="lbl" style="display:block;margin-bottom:24px">Escala tipográfica</span>
+      <div class="scale-row">
+        <span class="scale-size">96px / D1</span>
+        <span class="scale-sample-disp disp" style="font-size:64px;color:var(--w)">FORMA</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-size">48px / D2</span>
+        <span class="scale-sample-disp disp" style="font-size:40px;color:var(--gl)">Design Gráfico</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-size">28px / H1</span>
+        <span class="scale-sample-disp disp" style="font-size:24px;color:var(--gm)">Identidade Visual Completa</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-size">18px / Body L</span>
+        <span class="scale-sample-body" style="font-size:17px;color:var(--gl);font-style:italic">"O corte certo transforma qualquer ideia em marca."</span>
+      </div>
+      <div class="scale-row" style="border:none">
+        <span class="scale-size">13px / Body S</span>
+        <span class="scale-sample-body" style="font-size:13px;color:var(--gm)">Desenvolvemos sistemas visuais que resistem ao tempo e escalam com o crescimento da sua empresa.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 05 LOGO GRID ══════════════════ -->
+<section class="slide" id="logogrid">
+  <div class="slide-inner" style="padding-bottom:0">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">05</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">Versões<br>da Marca</h2>
+        <p class="slide-subtitle">Um sistema de versões que funciona do favicon à fachada — sem perder identidade.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="logo-grid reveal">
+    <!-- Dark bg, full wordmark -->
+    <div class="logo-cell" style="background:#0C0C0B;min-height:280px">
+      <svg viewBox="0 0 300 140" width="280" height="120" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="10,20 258,20 290,52 290,120 10,120" fill="none" stroke="#C8F135" stroke-width="1.5"/>
+        <text x="26" y="96" font-family="Syne,sans-serif" font-size="58" font-weight="800" fill="#F7F4EF" letter-spacing="-2">FORMA</text>
+        <rect x="10" y="116" width="280" height="4" fill="#C8F135"/>
+      </svg>
+      <span class="logo-cell-label">Primária — Fundo Escuro</span>
+    </div>
+    <!-- Light bg, full wordmark -->
+    <div class="logo-cell" style="background:#F7F4EF;min-height:280px">
+      <svg viewBox="0 0 300 140" width="280" height="120" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="10,20 258,20 290,52 290,120 10,120" fill="none" stroke="#0C0C0B" stroke-width="1.5"/>
+        <text x="26" y="96" font-family="Syne,sans-serif" font-size="58" font-weight="800" fill="#0C0C0B" letter-spacing="-2">FORMA</text>
+        <rect x="10" y="116" width="280" height="4" fill="#0C0C0B"/>
+      </svg>
+      <span class="logo-cell-label" style="color:#aaa">Primária — Fundo Claro</span>
+    </div>
+    <!-- Icon only dark -->
+    <div class="logo-cell" style="background:#1B1B19;min-height:280px">
+      <svg viewBox="0 0 120 120" width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="12,12 88,12 108,32 108,108 12,108" fill="#0C0C0B" stroke="#2D2D2B" stroke-width="1"/>
+        <text x="24" y="78" font-family="Syne,sans-serif" font-size="48" font-weight="800" fill="#F7F4EF" letter-spacing="-2">F</text>
+        <rect x="12" y="104" width="96" height="4" fill="#C8F135"/>
+        <line x1="88" y1="12" x2="108" y2="32" stroke="#C8F135" stroke-width="1.5"/>
+      </svg>
+      <span class="logo-cell-label">Ícone — Monograma</span>
+    </div>
+    <!-- Lime bg version -->
+    <div class="logo-cell" style="background:#C8F135;min-height:280px">
+      <svg viewBox="0 0 300 140" width="280" height="120" xmlns="http://www.w3.org/2000/svg">
+        <text x="16" y="100" font-family="Syne,sans-serif" font-size="62" font-weight="800" fill="#0C0C0B" letter-spacing="-2">FORMA</text>
+      </svg>
+      <span class="logo-cell-label" style="color:#6b7a00">Acento — Fundo Lima</span>
+    </div>
+    <!-- Single line horizontal -->
+    <div class="logo-cell" style="background:#0C0C0B;min-height:220px">
+      <svg viewBox="0 0 440 60" width="380" height="52" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="46" font-family="Syne,sans-serif" font-size="44" font-weight="800" fill="#F7F4EF" letter-spacing="-1.5">FORMA</text>
+        <line x1="236" y1="10" x2="236" y2="54" stroke="#2A2A28" stroke-width="1"/>
+        <text x="248" y="26" font-family="Syne,sans-serif" font-size="9" fill="#6B6B68" letter-spacing="2.5">DESIGN GRÁFICO</text>
+        <text x="248" y="44" font-family="Syne,sans-serif" font-size="9" fill="#6B6B68" letter-spacing="2.5">EDIÇÃO DE VÍDEO</text>
+      </svg>
+      <span class="logo-cell-label">Horizontal — Com Descritor</span>
+    </div>
+    <!-- Reversed out -->
+    <div class="logo-cell" style="background:#6B6B68;min-height:220px">
+      <svg viewBox="0 0 300 140" width="280" height="120" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="10,20 258,20 290,52 290,120 10,120" fill="none" stroke="#F7F4EF" stroke-width="1" opacity=".4"/>
+        <text x="26" y="96" font-family="Syne,sans-serif" font-size="58" font-weight="800" fill="#F7F4EF" letter-spacing="-2">FORMA</text>
+        <rect x="10" y="116" width="280" height="3" fill="#F7F4EF" opacity=".5"/>
+      </svg>
+      <span class="logo-cell-label" style="color:#eee">Versão — Fundo Médio</span>
+    </div>
+    <!-- Outline only -->
+    <div class="logo-cell" style="background:#0C0C0B;min-height:220px">
+      <svg viewBox="0 0 300 140" width="280" height="120" xmlns="http://www.w3.org/2000/svg">
+        <text x="26" y="96" font-family="Syne,sans-serif" font-size="58" font-weight="800" fill="none" stroke="#F7F4EF" stroke-width="1.5" letter-spacing="-2">FORMA</text>
+      </svg>
+      <span class="logo-cell-label">Contorno — Uso Especial</span>
+    </div>
+    <!-- Stacked compact -->
+    <div class="logo-cell" style="background:#1B1B19;min-height:220px">
+      <svg viewBox="0 0 180 180" width="160" height="160" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="16,16 152,16 164,28 164,164 16,164" fill="#0C0C0B" stroke="#252522" stroke-width="1"/>
+        <text x="28" y="105" font-family="Syne,sans-serif" font-size="56" font-weight="800" fill="#F7F4EF" letter-spacing="-2">F</text>
+        <line x1="28" y1="115" x2="152" y2="115" stroke="#2A2A28" stroke-width=".5"/>
+        <text x="28" y="134" font-family="Syne,sans-serif" font-size="8" fill="#6B6B68" letter-spacing="3">FORMA</text>
+        <rect x="16" y="160" width="148" height="4" fill="#C8F135"/>
+        <line x1="152" y1="16" x2="164" y2="28" stroke="#C8F135" stroke-width="1.5"/>
+      </svg>
+      <span class="logo-cell-label">Selo — Formato Quadrado</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 06 BUSINESS CARDS ══════════════════ -->
+<section class="slide" id="applications">
+  <div class="slide-inner">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">06</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">Cartões</h2>
+        <p class="slide-subtitle">O canto cortado define a forma física do objeto. Não é impresso — é a peça em si.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px" class="reveal">
+      <!-- Front card -->
+      <div style="background:#111;padding:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:40px">
+        <span class="lbl" style="align-self:flex-start">Frente</span>
+        <div class="biz-card bc-dark">
+          <div>
+            <div class="bc-name bc-name-dark disp">FORMA</div>
+            <div class="bc-sub bc-sub-dark">Design Gráfico · Edição de Vídeo</div>
+          </div>
+          <div>
+            <div style="width:24px;height:2px;background:var(--a);margin-bottom:10px"></div>
+            <div class="bc-contact bc-contact-dark">
+              Ana Costa — Diretora de Arte<br>
+              ana@formastudio.com.br<br>
+              +55 11 9 9999-0000
+            </div>
+          </div>
+          <div class="bc-bar bc-bar-lime"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="width:28px;height:1px;background:var(--gm)"></div>
+          <span style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gm)">9 × 5.5cm · Papelão 500g · Corte Especial</span>
+        </div>
+      </div>
+
+      <!-- Back card -->
+      <div style="background:#1B1B19;padding:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:40px">
+        <span class="lbl" style="align-self:flex-start">Verso</span>
+        <div class="biz-card bc-light">
+          <div>
+            <div class="bc-name bc-name-light disp">FORMA</div>
+            <div class="bc-sub bc-sub-light">formastudio.com.br</div>
+          </div>
+          <div class="bc-contact bc-contact-light" style="text-align:right">
+            São Paulo — SP<br>
+            Brasil
+          </div>
+          <div class="bc-bar bc-bar-dark"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="width:28px;height:1px;background:var(--gm)"></div>
+          <span style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gm)">Offset 4 × 0 · Verniz localizado no corte</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spread of cards -->
+    <div style="background:#0A0A09;padding:60px 80px;margin-top:3px;display:flex;align-items:center;justify-content:center;gap:-20px;position:relative;overflow:hidden" class="reveal reveal-delay-1">
+      <!-- Multiple card spread -->
+      <svg viewBox="0 0 960 320" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shadow cards stacked -->
+        <g transform="translate(60,20) rotate(-8)">
+          <polygon points="0,0 316,0 360,44 360,212 0,212" fill="#151514" stroke="#222" stroke-width="1"/>
+        </g>
+        <g transform="translate(80,16) rotate(-4)">
+          <polygon points="0,0 316,0 360,44 360,212 0,212" fill="#1B1B19" stroke="#252522" stroke-width="1"/>
+        </g>
+        <!-- Main front card -->
+        <g transform="translate(100,10)">
+          <polygon points="0,0 316,0 360,44 360,212 0,212" fill="#0C0C0B" stroke="#2D2D2B" stroke-width="1.5"/>
+          <text x="24" y="94" font-family="Syne,sans-serif" font-size="44" font-weight="800" fill="#F7F4EF" letter-spacing="-2">FORMA</text>
+          <text x="24" y="114" font-family="Syne,sans-serif" font-size="9" fill="#6B6B68" letter-spacing="2.5">DESIGN GRÁFICO  ·  EDIÇÃO DE VÍDEO</text>
+          <line x1="24" y1="140" x2="60" y2="140" stroke="#C8F135" stroke-width="1.5"/>
+          <text x="24" y="164" font-family="Epilogue,sans-serif" font-size="11" fill="#B8B8B5">Ana Costa — Diretora de Arte</text>
+          <text x="24" y="182" font-family="Epilogue,sans-serif" font-size="11" fill="#6B6B68">ana@formastudio.com.br</text>
+          <rect x="0" y="208" width="360" height="4" fill="#C8F135"/>
+          <line x1="316" y1="0" x2="360" y2="44" stroke="#C8F135" stroke-width="1.5"/>
+        </g>
+
+        <!-- Back cards on right -->
+        <g transform="translate(520,20) rotate(4)">
+          <polygon points="44,0 360,0 360,212 0,212 0,44" fill="#F7F4EF" stroke="#ddd" stroke-width="1"/>
+          <text x="60" y="94" font-family="Syne,sans-serif" font-size="44" font-weight="800" fill="#0C0C0B" letter-spacing="-2">FORMA</text>
+          <text x="60" y="114" font-family="Syne,sans-serif" font-size="9" fill="#999" letter-spacing="2">FORMASTUDIO.COM.BR</text>
+          <text x="60" y="188" font-family="Syne,sans-serif" font-size="9" fill="#bbb" letter-spacing="2">SÃO PAULO · BRASIL</text>
+          <rect x="0" y="208" width="360" height="4" fill="#0C0C0B"/>
+        </g>
+        <g transform="translate(540,14) rotate(8)">
+          <polygon points="44,0 360,0 360,212 0,212 0,44" fill="#E8E5E0" stroke="#ccc" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 07 STATIONERY ══════════════════ -->
+<section class="slide" id="stationery">
+  <div class="slide-inner">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">07</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">Papelaria</h2>
+        <p class="slide-subtitle">Timbrado e envelope: cada peça com o corte como elemento construtivo, não decorativo.</p>
+      </div>
+    </div>
+
+    <div class="stat-grid reveal">
+      <!-- Letterhead -->
+      <div style="background:#E0DDD8;padding:48px;display:flex;align-items:flex-start;justify-content:center">
+        <div class="lh" style="width:100%;max-width:460px;box-shadow:0 4px 40px rgba(0,0,0,.3)">
+          <div class="lh-head">
+            <div>
+              <div class="lh-brand disp">FORMA</div>
+              <div class="lh-sub-label">Design Gráfico · Edição de Vídeo</div>
+              <div class="lh-bar"></div>
+            </div>
+            <div class="lh-contact">
+              formastudio.com.br<br>
+              contato@formastudio.com.br<br>
+              São Paulo — SP, Brasil
+            </div>
+          </div>
+          <div class="lh-body">
+            <p style="margin-bottom:14px;color:#555">São Paulo, 2025.</p>
+            <p style="margin-bottom:10px">Prezados,</p>
+            <p>É com satisfação que apresentamos nossa proposta comercial para o projeto de identidade visual corporativa. Nossa metodologia combina rigor estratégico com execução criativa de alto padrão, garantindo consistência em todos os pontos de contato da sua marca — do material institucional às campanhas digitais e produções audiovisuais.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Envelope + email sig stacked -->
+      <div style="background:#252522;padding:48px;display:flex;flex-direction:column;gap:32px;justify-content:center">
+        <span class="lbl" style="display:block;margin-bottom:4px">Envelope C5</span>
+        <div class="envelope" style="box-shadow:0 4px 32px rgba(0,0,0,.5)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div class="env-brand disp" style="font-size:18px">FORMA</div>
+              <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#aaa;margin-top:4px">São Paulo — Brasil</div>
+            </div>
+            <div class="env-stamp">
+              <span style="font-family:var(--s);font-weight:800;font-size:10px;color:#F7F4EF;letter-spacing:1px">F</span>
+            </div>
+          </div>
+          <div style="margin-top:40px;display:flex;justify-content:flex-end">
+            <div class="env-to">
+              <div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#aaa;margin-bottom:6px">Para:</div>
+              <div style="font-size:12px;color:#555;line-height:1.8">Nome do Destinatário<br>Cargo, Empresa<br>Endereço Completo<br>Cidade — Estado</div>
+            </div>
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:#0C0C0B"></div>
+        </div>
+
+        <span class="lbl" style="display:block;margin-top:8px;margin-bottom:4px">Assinatura de E-mail</span>
+        <div style="background:#fff;padding:22px 26px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);max-width:420px">
+          <div style="display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid #eee;margin-bottom:12px">
+            <div style="width:40px;height:40px;background:#0C0C0B;flex-shrink:0;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)">
+              <span style="font-family:var(--s);font-weight:800;font-size:14px;color:#F7F4EF">F</span>
+            </div>
+            <div>
+              <div style="font-family:var(--s);font-weight:700;font-size:13px;color:#0C0C0B;letter-spacing:.04em">ANA COSTA</div>
+              <div style="font-size:10px;color:#888;letter-spacing:.15em;text-transform:uppercase;margin-top:2px">Diretora de Arte · FORMA</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#aaa;line-height:1.9">
+            ana@formastudio.com.br · +55 11 99999-0000<br>
+            <span style="color:#6b7a00;font-weight:600">formastudio.com.br</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 08 ENVIRONMENTAL ══════════════════ -->
+<section class="slide" id="environmental">
+  <div class="slide-inner">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">08</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">Fachada<br>&amp; Espaço</h2>
+        <p class="slide-subtitle">O corte molda a arquitetura. A marca não é aplicada sobre o espaço — ela é o espaço.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-bleed facade mockup -->
+  <div class="reveal" style="margin:0 -60px 0">
+    <svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" width="100%" style="display:block">
+      <!-- Sky -->
+      <rect width="1200" height="640" fill="#2E2E2B"/>
+      <!-- Sidewalk/ground -->
+      <rect x="0" y="580" width="1200" height="60" fill="#252521"/>
+      <rect x="0" y="575" width="1200" height="5" fill="#1E1E1C"/>
+      <!-- Building facade -->
+      <rect x="60" y="60" width="1080" height="520" fill="#4A4844"/>
+      <!-- Concrete detail lines -->
+      <rect x="60" y="60" width="1080" height="1.5" fill="#565450" opacity=".6"/>
+      <rect x="60" y="200" width="1080" height="1" fill="#3E3C3A" opacity=".5"/>
+      <rect x="60" y="340" width="1080" height="1" fill="#3E3C3A" opacity=".4"/>
+      <rect x="60" y="480" width="1080" height="1" fill="#3E3C3A" opacity=".4"/>
+      <!-- Vertical pillar -->
+      <rect x="520" y="60" width="40" height="520" fill="#424040"/>
+      <rect x="530" y="60" width="20" height="520" fill="#3A3836"/>
+      <!-- Left pillar edge -->
+      <rect x="60" y="60" width="40" height="520" fill="#424040"/>
+      <!-- Right pillar edge -->
+      <rect x="1100" y="60" width="40" height="520" fill="#424040"/>
+
+      <!-- SIGNAGE PANEL -->
+      <polygon points="100,72 1024,72 1100,148 1100,248 100,248" fill="#0C0C0B"/>
+      <polygon points="100,244 1024,244 1100,244 1100,248 100,248" fill="#C8F135"/>
+      <line x1="1024" y1="72" x2="1100" y2="148" stroke="#C8F135" stroke-width="2"/>
+      <!-- Brand on signage -->
+      <text x="148" y="196" font-family="Syne,sans-serif" font-size="80" font-weight="800" fill="#F7F4EF" letter-spacing="-3">FORMA</text>
+      <text x="148" y="224" font-family="Syne,sans-serif" font-size="12" fill="#6B6B68" letter-spacing="4">DESIGN GRÁFICO  ·  EDIÇÃO DE VÍDEO  ·  SÃO PAULO</text>
+
+      <!-- Left window -->
+      <rect x="100" y="268" width="380" height="280" fill="#1C2028" stroke="#2D2D30" stroke-width="2"/>
+      <rect x="100" y="268" width="380" height="10" fill="#161820"/>
+      <rect x="100" y="536" width="380" height="12" fill="#161820"/>
+      <rect x="100" y="268" width="10" height="280" fill="#161820"/>
+      <rect x="470" y="268" width="10" height="280" fill="#161820"/>
+      <!-- Interior scene left window -->
+      <rect x="120" y="380" width="160" height="120" fill="#0D1016"/>
+      <rect x="140" y="348" width="120" height="28" fill="#181C22"/>
+      <rect x="145" y="353" width="110" height="18" fill="#0A0E14"/>
+      <rect x="145" y="353" width="110" height="2" fill="#C8F135" opacity=".25"/>
+      <!-- Vinyl on left glass: cut corner outline -->
+      <polygon points="118,280 448,280 464,296 464,524 118,524" fill="none" stroke="#C8F135" stroke-width="1.5"/>
+      <text x="134" y="320" font-family="Syne,sans-serif" font-size="13" font-weight="800" fill="#F7F4EF" letter-spacing="3" opacity=".9">FORMA</text>
+      <line x1="134" y1="330" x2="218" y2="330" stroke="#C8F135" stroke-width="1" opacity=".6"/>
+      <text x="134" y="346" font-family="Syne,sans-serif" font-size="8" fill="#6B6B68" letter-spacing="2.5" opacity=".8">DESIGN · VÍDEO</text>
+      <!-- Window reflections -->
+      <polygon points="118,280 200,280 118,360" fill="#fff" opacity=".02"/>
+
+      <!-- Right large window -->
+      <rect x="568" y="268" width="492" height="280" fill="#181E26" stroke="#2D2D30" stroke-width="2"/>
+      <rect x="568" y="268" width="492" height="10" fill="#161820"/>
+      <rect x="568" y="536" width="492" height="12" fill="#161820"/>
+      <rect x="568" y="268" width="10" height="280" fill="#161820"/>
+      <rect x="1050" y="268" width="10" height="280" fill="#161820"/>
+      <!-- Interior: work stations -->
+      <rect x="588" y="380" width="200" height="140" fill="#0C1018"/>
+      <rect x="610" y="340" width="160" height="36" fill="#161C24"/>
+      <rect x="616" y="346" width="148" height="24" fill="#080E14"/>
+      <rect x="616" y="346" width="148" height="2" fill="#C8F135" opacity=".3"/>
+      <rect x="810" y="360" width="180" height="160" fill="#0C1018"/>
+      <rect x="830" y="320" width="140" height="36" fill="#161C24"/>
+      <rect x="836" y="326" width="128" height="24" fill="#080E14"/>
+      <!-- Large F watermark on back wall inside -->
+      <text x="800" y="520" font-family="Syne,sans-serif" font-size="320" font-weight="800" fill="#F7F4EF" text-anchor="middle" letter-spacing="-10" opacity=".018">F</text>
+      <!-- Ceiling lights -->
+      <rect x="620" y="278" width="80" height="4" fill="#202026"/>
+      <rect x="840" y="278" width="80" height="4" fill="#202026"/>
+      <ellipse cx="660" cy="294" rx="70" ry="18" fill="#fff" opacity=".04"/>
+      <ellipse cx="880" cy="294" rx="70" ry="18" fill="#fff" opacity=".03"/>
+      <!-- Right window vinyl -->
+      <polygon points="924,280 1044,280 1044,526 924,526" fill="none" stroke="#F7F4EF" stroke-width=".75" opacity=".08"/>
+      <polygon points="980,280 1044,280 1044,344" fill="none" stroke="#C8F135" stroke-width="1" opacity=".45"/>
+      <text x="946" y="440" font-family="Syne,sans-serif" font-size="8.5" fill="#6B6B68" letter-spacing="2" text-anchor="middle">FORMASTUDIO.COM.BR</text>
+
+      <!-- Door -->
+      <rect x="1060" y="380" width="100" height="200" fill="#0C0C0B" stroke="#252522" stroke-width="1.5"/>
+      <rect x="1060" y="380" width="100" height="4" fill="#C8F135"/>
+      <line x1="1110" y1="380" x2="1110" y2="580" stroke="#1E1E1C" stroke-width="1"/>
+      <circle cx="1096" cy="484" r="4" fill="#555"/>
+      <circle cx="1124" cy="484" r="4" fill="#555"/>
+
+      <!-- Ground shadow -->
+      <rect x="60" y="575" width="1080" height="5" fill="#1A1A18"/>
+    </svg>
+
+    <div class="mock-label lbl" style="text-align:center;padding:16px 0 40px;color:var(--gm)">Fachada Principal — Vista Frontal</div>
+  </div>
+
+  <!-- Vitrine close-up -->
+  <div style="margin:0 -60px;border-top:3px solid var(--k)" class="reveal reveal-delay-1">
+    <svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" width="100%" style="display:block">
+      <!-- Frame -->
+      <rect width="1200" height="480" fill="#3A3836"/>
+      <rect x="32" y="24" width="1136" height="432" fill="#1C2028" stroke="#252830" stroke-width="4"/>
+      <!-- Glass interior -->
+      <rect x="40" y="32" width="1120" height="416" fill="#141820"/>
+      <!-- Interior back wall -->
+      <text x="600" y="350" font-family="Syne,sans-serif" font-size="360" font-weight="800" fill="#F7F4EF" text-anchor="middle" letter-spacing="-15" opacity=".015">F</text>
+      <!-- Ceiling lights -->
+      <rect x="120" y="44" width="80" height="4" fill="#202026"/>
+      <rect x="400" y="44" width="80" height="4" fill="#202026"/>
+      <rect x="720" y="44" width="80" height="4" fill="#202026"/>
+      <rect x="1000" y="44" width="80" height="4" fill="#202026"/>
+      <ellipse cx="160" cy="68" rx="80" ry="20" fill="#fff" opacity=".04"/>
+      <ellipse cx="440" cy="68" rx="80" ry="20" fill="#fff" opacity=".03"/>
+      <ellipse cx="760" cy="68" rx="80" ry="20" fill="#fff" opacity=".03"/>
+      <ellipse cx="1040" cy="68" rx="80" ry="20" fill="#fff" opacity=".04"/>
+      <!-- Workstations silhouettes -->
+      <rect x="80" y="300" width="220" height="120" fill="#0D1016" opacity=".8"/>
+      <rect x="104" y="256" width="176" height="40" fill="#161C24" opacity=".8"/>
+      <rect x="110" y="262" width="164" height="28" fill="#080E14"/>
+      <rect x="110" y="262" width="164" height="2" fill="#C8F135" opacity=".25"/>
+      <rect x="360" y="280" width="280" height="140" fill="#0D1016" opacity=".8"/>
+      <rect x="390" y="230" width="220" height="44" fill="#161C24" opacity=".8"/>
+      <rect x="396" y="236" width="208" height="32" fill="#080E14"/>
+      <rect x="396" y="236" width="208" height="2" fill="#C8F135" opacity=".3"/>
+      <rect x="720" y="300" width="200" height="120" fill="#0D1016" opacity=".8"/>
+      <rect x="740" y="260" width="160" height="36" fill="#161C24" opacity=".8"/>
+      <rect x="746" y="266" width="148" height="24" fill="#080E14"/>
+      <!-- ══ VINYL DECALS ON GLASS ══ -->
+      <!-- Left: large cut corner outline -->
+      <polygon points="56,48 288,48 312,72 312,432 56,432" fill="none" stroke="#C8F135" stroke-width="1.5"/>
+      <line x1="288" y1="48" x2="312" y2="72" stroke="#C8F135" stroke-width="1.5" stroke-dasharray="5,4" opacity=".75"/>
+      <!-- Brand text on left panel vinyl -->
+      <text x="76" y="200" font-family="Syne,sans-serif" font-size="16" font-weight="800" fill="#F7F4EF" letter-spacing="4" opacity=".9">FORMA</text>
+      <rect x="76" y="212" width="80" height="1.5" fill="#C8F135" opacity=".7"/>
+      <text x="76" y="230" font-family="Syne,sans-serif" font-size="8.5" fill="#6B6B68" letter-spacing="3" opacity=".8">DESIGN GRÁFICO</text>
+      <text x="76" y="248" font-family="Syne,sans-serif" font-size="8.5" fill="#6B6B68" letter-spacing="3" opacity=".8">EDIÇÃO DE VÍDEO</text>
+      <!-- Center: large semi-transparent wordmark -->
+      <text x="600" y="260" font-family="Syne,sans-serif" font-size="120" font-weight="800" fill="#F7F4EF" text-anchor="middle" letter-spacing="-5" opacity=".04">FORMA</text>
+      <!-- Right: corner cut geometry -->
+      <polygon points="880,48 1144,48 1144,432 880,432" fill="none" stroke="#F7F4EF" stroke-width=".75" opacity=".07"/>
+      <polygon points="1076,48 1144,48 1144,116" fill="none" stroke="#C8F135" stroke-width="1" opacity=".4"/>
+      <text x="960" y="380" font-family="Syne,sans-serif" font-size="9" fill="#6B6B68" letter-spacing="3" text-anchor="middle">FORMASTUDIO.COM.BR</text>
+      <text x="960" y="400" font-family="Syne,sans-serif" font-size="9" fill="#6B6B68" letter-spacing="3" text-anchor="middle">SÃO PAULO  ·  BRASIL</text>
+      <!-- Reflections diagonal -->
+      <line x1="40" y1="32" x2="240" y2="180" stroke="#fff" stroke-width="1.5" opacity=".03"/>
+      <line x1="40" y1="140" x2="200" y2="280" stroke="#fff" stroke-width=".75" opacity=".02"/>
+      <!-- Frame bars top/bottom -->
+      <rect x="32" y="24" width="1136" height="14" fill="#1A1A1C"/>
+      <rect x="32" y="442" width="1136" height="14" fill="#1A1A1C"/>
+    </svg>
+    <div class="mock-label lbl" style="text-align:center;padding:16px 0 40px;color:var(--gm)">Vitrine — Adesivos em Vinil Recortado</div>
+  </div>
+</section>
+
+<!-- ══════════════════ 09 DIGITAL ══════════════════ -->
+<section class="slide" id="digital">
+  <div class="slide-inner">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">09</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">Digital</h2>
+        <p class="slide-subtitle">Do email ao Instagram. A assinatura visual sobrevive a qualquer meio.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:3px" class="reveal">
+      <!-- Phone mockup with Instagram post -->
+      <div style="background:#1B1B19;padding:60px;display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 300 560" width="260" height="490" xmlns="http://www.w3.org/2000/svg">
+          <!-- Phone body -->
+          <rect x="10" y="10" width="280" height="540" rx="36" fill="#0C0C0B" stroke="#252522" stroke-width="2"/>
+          <rect x="16" y="16" width="268" height="528" rx="32" fill="#111110"/>
+          <!-- Notch -->
+          <rect x="100" y="22" width="100" height="12" rx="6" fill="#0C0C0B"/>
+          <!-- Status bar -->
+          <text x="28" y="52" font-family="Syne,sans-serif" font-size="9" fill="#555">9:41</text>
+          <text x="246" y="52" font-family="Syne,sans-serif" font-size="9" fill="#555" text-anchor="end">● ● ●</text>
+          <!-- IG header -->
+          <text x="28" y="80" font-family="Syne,sans-serif" font-size="11" fill="#888" letter-spacing=".5">formastudio</text>
+          <rect x="20" y="88" width="260" height=".5" fill="#252522"/>
+          <!-- Post image - cut corner card -->
+          <polygon points="20,100 256,100 280,124 280,360 20,360" fill="#C8F135"/>
+          <text x="44" y="240" font-family="Syne,sans-serif" font-size="44" font-weight="800" fill="#0C0C0B" letter-spacing="-2">FOR</text>
+          <text x="44" y="295" font-family="Syne,sans-serif" font-size="44" font-weight="800" fill="#0C0C0B" letter-spacing="-2">MA.</text>
+          <rect x="20" y="356" width="260" height="4" fill="#0C0C0B"/>
+          <!-- Post actions -->
+          <text x="28" y="386" font-family="Syne,sans-serif" font-size="10" fill="#555">♡  ✈  ☆</text>
+          <text x="28" y="404" font-family="Syne,sans-serif" font-size="9" font-weight="700" fill="#888">formastudio</text>
+          <text x="28" y="418" font-family="Syne,sans-serif" font-size="9" fill="#555">O corte certo transforma qualquer</text>
+          <text x="28" y="432" font-family="Syne,sans-serif" font-size="9" fill="#555">ideia em marca. →</text>
+          <!-- IG nav bar -->
+          <rect x="20" y="506" width="260" height=".5" fill="#252522"/>
+          <text x="150" y="528" font-family="Syne,sans-serif" font-size="18" fill="#888" text-anchor="middle">⌂  ◎  ✚  ♡  ◯</text>
+        </svg>
+      </div>
+
+      <!-- Desktop email + web card stacked -->
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <!-- Web card -->
+        <div style="background:#0C0C0B;padding:48px;flex:1;border:1px solid var(--border)">
+          <span class="lbl" style="display:block;margin-bottom:24px">Componente Web — CTA Card</span>
+          <div style="clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%);background:var(--gd);padding:32px 36px;border:1px solid #252522">
+            <span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--s);color:var(--a)">Novo Projeto</span>
+            <div class="disp" style="font-size:28px;margin:12px 0">Transforme sua<br>marca agora.</div>
+            <p style="font-size:13px;color:var(--gl);margin-bottom:28px;line-height:1.7">Do briefing à entrega final. Identidade visual e vídeo institucional para grandes empresas.</p>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="background:var(--a);color:var(--k);font-family:var(--s);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:12px 24px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);cursor:pointer">Iniciar Projeto</div>
+              <span style="font-size:12px;color:var(--gm)">Ver Portfólio →</span>
+            </div>
+          </div>
+        </div>
+        <!-- YouTube thumbnail -->
+        <div style="background:#141412;padding:36px;display:flex;align-items:center;justify-content:center;flex:1">
+          <svg viewBox="0 0 380 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,0 336,0 380,44 380,220 0,220" fill="#0C0C0B"/>
+            <polygon points="0,0 336,0 380,44 380,50 0,50" fill="none"/>
+            <!-- thumbnail label bar -->
+            <rect x="0" y="0" width="8" height="220" fill="#C8F135"/>
+            <!-- Content -->
+            <text x="26" y="96" font-family="Syne,sans-serif" font-size="42" font-weight="800" fill="#F7F4EF" letter-spacing="-1.5">REEL</text>
+            <text x="26" y="140" font-family="Syne,sans-serif" font-size="42" font-weight="800" fill="#F7F4EF" letter-spacing="-1.5">2025</text>
+            <text x="26" y="166" font-family="Syne,sans-serif" font-size="9" fill="#6B6B68" letter-spacing="3">FORMA STUDIO</text>
+            <!-- Play button -->
+            <circle cx="318" cy="130" r="36" fill="none" stroke="#252522" stroke-width="1.5"/>
+            <polygon points="308,118 308,142 334,130" fill="#C8F135"/>
+            <!-- YT bar -->
+            <rect x="0" y="210" width="380" height="4" fill="#C8F135" opacity=".4"/>
+            <line x1="336" y1="0" x2="380" y2="44" stroke="#C8F135" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 10 PATTERNS ══════════════════ -->
+<section class="slide" id="patterns">
+  <div class="slide-inner">
+    <div class="slide-header reveal">
+      <div class="slide-num lbl">10</div>
+      <div class="slide-title-wrap">
+        <h2 class="slide-title disp">Padrões<br>de Fundo</h2>
+        <p class="slide-subtitle">Três variações de textura geradas do Canto Cortado. Para uso em embalagens, fundos de apresentação e material impresso.</p>
+      </div>
+    </div>
+
+    <div class="pattern-grid reveal">
+      <!-- Pattern 1: Grid of cut corners -->
+      <div class="pattern-cell">
+        <svg viewBox="0 0 320 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+          <rect width="320" height="280" fill="#0C0C0B"/>
+          <defs>
+            <pattern id="p1" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+              <polygon points="4,4 72,4 76,8 76,76 4,76" fill="none" stroke="#1E1E1C" stroke-width=".75"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="280" fill="url(#p1)"/>
+          <!-- Accent rows -->
+          <polygon points="4,4 72,4 76,8 76,76 4,76" fill="none" stroke="#C8F135" stroke-width=".75" opacity=".4"/>
+          <polygon points="164,4 232,4 236,8 236,76 164,76" fill="none" stroke="#C8F135" stroke-width=".75" opacity=".25"/>
+          <polygon points="84,84 152,84 156,88 156,156 84,156" fill="none" stroke="#C8F135" stroke-width=".75" opacity=".2"/>
+        </svg>
+        <span class="logo-cell-label">Grade de Cortes</span>
+      </div>
+
+      <!-- Pattern 2: Diagonal lines -->
+      <div class="pattern-cell">
+        <svg viewBox="0 0 320 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+          <rect width="320" height="280" fill="#1B1B19"/>
+          <defs>
+            <pattern id="p2" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="24" x2="24" y2="0" stroke="#252522" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="280" fill="url(#p2)"/>
+          <!-- Bold diagonals -->
+          <line x1="0" y1="280" x2="280" y2="0" stroke="#C8F135" stroke-width=".75" opacity=".3"/>
+          <line x1="40" y1="280" x2="320" y2="0" stroke="#C8F135" stroke-width=".5" opacity=".15"/>
+          <!-- Overlay form -->
+          <polygon points="40,40 240,40 280,80 280,200 40,200" fill="none" stroke="#F7F4EF" stroke-width=".75" opacity=".12"/>
+        </svg>
+        <span class="logo-cell-label">Diagonal 45°</span>
+      </div>
+
+      <!-- Pattern 3: Scattered marks -->
+      <div class="pattern-cell">
+        <svg viewBox="0 0 320 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+          <rect width="320" height="280" fill="#0C0C0B"/>
+          <!-- Scattered F marks at various sizes and opacities -->
+          <text x="20" y="80" font-family="Syne,sans-serif" font-size="52" font-weight="800" fill="#C8F135" opacity=".06" letter-spacing="-2">F</text>
+          <text x="130" y="50" font-family="Syne,sans-serif" font-size="28" font-weight="800" fill="#F7F4EF" opacity=".06" letter-spacing="-1">F</text>
+          <text x="220" y="120" font-family="Syne,sans-serif" font-size="80" font-weight="800" fill="#F7F4EF" opacity=".04" letter-spacing="-3">F</text>
+          <text x="60" y="200" font-family="Syne,sans-serif" font-size="36" font-weight="800" fill="#C8F135" opacity=".07" letter-spacing="-1">F</text>
+          <text x="240" y="260" font-family="Syne,sans-serif" font-size="44" font-weight="800" fill="#F7F4EF" opacity=".05" letter-spacing="-1">F</text>
+          <text x="150" y="240" font-family="Syne,sans-serif" font-size="20" font-weight="800" fill="#C8F135" opacity=".1" letter-spacing="-1">F</text>
+          <!-- Overlay cut corner at multiple scales -->
+          <polygon points="30,30 130,30 148,48 148,100 30,100" fill="none" stroke="#1E1E1C" stroke-width=".75"/>
+          <polygon points="170,140 270,140 288,158 288,220 170,220" fill="none" stroke="#1E1E1C" stroke-width=".75"/>
+          <polygon points="30,140 110,140 126,156 126,200 30,200" fill="none" stroke="#C8F135" stroke-width=".5" opacity=".25"/>
+        </svg>
+        <span class="logo-cell-label">Marca Repetida</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CLOSING ══════════════════ -->
+<section id="closing">
+  <div class="closing-deco-a"></div>
+  <div class="closing-deco-b"></div>
+
+  <div class="lbl reveal" style="margin-bottom:32px;text-align:center">FORMA — Sistema de Identidade Visual · 2025</div>
+
+  <div class="closing-bigtext reveal">
+    O CORTE<br><span style="color:var(--a)">CERTO.</span>
+  </div>
+
+  <div class="closing-bar reveal reveal-delay-1"></div>
+
+  <p class="closing-sub reveal reveal-delay-2">
+    Uma marca que vende competência antes de qualquer palavra.
+  </p>
+
+  <div style="margin-top:72px;display:flex;gap:3px;" class="reveal reveal-delay-3">
+    <div style="padding:20px 32px;background:var(--a);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)">
+      <span style="font-family:var(--s);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--k)">Iniciar Projeto</span>
+    </div>
+    <div style="padding:20px 32px;background:var(--gd);border:1px solid #2A2A28;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)">
+      <span style="font-family:var(--s);font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gl)">contato@formastudio.com.br</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-brand disp">FORMA</div>
+  <div class="footer-copy lbl">© 2025 FORMA Studio · Todos os direitos reservados</div>
+  <div class="footer-back lbl" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Voltar ao topo</div>
+</footer>
+
+<script>
+/* Progress bar */
+window.addEventListener('scroll',()=>{
+  const doc=document.documentElement;
+  const pct=doc.scrollTop/(doc.scrollHeight-doc.clientHeight)*100;
+  document.getElementById('progress').style.width=pct+'%';
+});
+
+/* Scroll reveal */
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}});
+},{threshold:.12});
+reveals.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
